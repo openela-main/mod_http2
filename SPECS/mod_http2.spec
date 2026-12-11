@@ -3,7 +3,7 @@
 
 Name:		mod_http2
 Version:	2.0.26
-Release:	7%{?dist}.1
+Release:	7%{?dist}.2
 Summary:	module implementing HTTP/2 for Apache 2
 License:	ASL 2.0
 URL:		https://icing.github.io/mod_h2/
@@ -33,6 +33,18 @@ Patch106:      mod_http2-2.0.26-CVE-2026-48913.patch
 Patch107:      mod_http2-2.0.26-CVE-2026-57941.patch
 # https://redhat.atlassian.net/browse/RHEL-302035
 Patch108:      mod_http2-2.0.26-CVE-2026-119618.patch
+# https://redhat.atlassian.net/browse/RHEL-327341
+Patch109:      mod_http2-2.0.26-CVE-2026-137827.patch
+# https://redhat.atlassian.net/browse/RHEL-327364
+Patch110:      mod_http2-2.0.26-CVE-2026-141404.patch
+# https://redhat.atlassian.net/browse/RHEL-327383
+Patch111:      mod_http2-2.0.26-CVE-2026-138782.patch
+# https://redhat.atlassian.net/browse/RHEL-327431
+Patch112:      mod_http2-2.0.26-CVE-2026-137884.patch
+# https://redhat.atlassian.net/browse/RHEL-327446
+Patch113:      mod_http2-2.0.26-CVE-2026-138785.patch
+# https://redhat.atlassian.net/browse/RHEL-327453
+Patch114:      mod_http2-2.0.26-CVE-2026-58577.patch
 
 BuildRequires: make
 BuildRequires:  gcc
@@ -72,6 +84,20 @@ echo "LoadModule proxy_http2_module modules/mod_proxy_http2.so" > %{buildroot}%{
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Wed Dec 09 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.0.26-7.2
+- Resolves: RHEL-327341 - mod_http2: mod_http2: race condition in host name
+  lookups can lead to heap corruption and possible RCE (CVE-2026-137827)
+- Resolves: RHEL-327364 - mod_http2: mod_http2 assertion in stream
+  setup (CVE-2026-141404)
+- Resolves: RHEL-327383 - mod_http2: mod_http2 method pseudo-header NULL
+  pointer dereference (CVE-2026-138782)
+- Resolves: RHEL-327431 - mod_http2: mod_http2 mmap()
+  use-after-free (CVE-2026-137884)
+- Resolves: RHEL-327446 - mod_http2: mod_http2 race condition in
+  allocator (CVE-2026-138785)
+- Resolves: RHEL-327453 - mod_http2: mod_http2 Use-After-Free in nghttp2
+  user_data (CVE-2026-58577)
+
 * Mon Nov 09 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.0.26-7.1
 - Resolves: RHEL-279052 - mod_http2: Apache HTTP Server: mod_http2
   use-after-free / wild write via shared session->bbtmp
