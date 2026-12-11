@@ -3,7 +3,7 @@
 
 Name:		mod_http2
 Version:	1.15.7
-Release:	10%{?dist}.7
+Release:	10%{?dist}.8
 Summary:	module implementing HTTP/2 for Apache 2
 Group:		System Environment/Daemons
 License:	ASL 2.0
@@ -36,6 +36,8 @@ Patch14:	mod_http2-1.15.7-CVE-2025-53020.patch
 Patch15:	mod_http2-1.15.7-CVE-2026-49975.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=2486415
 Patch16:	mod_http2-1.15.7-CVE-2026-43951.patch
+# https://redhat.atlassian.net/browse/RHEL-327353
+Patch17:	mod_http2-1.15.7-CVE-2026-137827.patch
 
 BuildRequires:	pkgconfig, httpd-devel >= 2.4.20, libnghttp2-devel >= 1.7.0, openssl-devel >= 1.0.2
 Requires:	httpd-mmn = %{_httpd_mmn}
@@ -63,6 +65,7 @@ top of libnghttp2 for httpd 2.4 servers.
 %patch14 -p1 -b .CVE-2025-53020
 %patch15 -p1 -b .CVE-2026-49975
 %patch16 -p1 -b .CVE-2026-43951
+%patch17 -p1 -b .CVE-2026-137827
 
 %build
 %configure
@@ -89,6 +92,10 @@ make check
 %{_httpd_moddir}/mod_proxy_http2.so
 
 %changelog
+* Wed Dec 09 2026 Luboš Uhliarik <luhliari@redhat.com> - 1.15.7-10.8
+- Resolves: RHEL-327353 - httpd:2.4/mod_http2: mod_http2: race condition in host
+  name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)
+
 * Tue Jul 14 2026 Luboš Uhliarik <luhliari@redhat.com> - 1.15.7-10.7
 - Resolves: RHEL-191279 - mod_http2: Apache HTTP Server: Out-of-bounds
   Read in mod_headers and mod_mime (CVE-2026-43951)
